@@ -324,6 +324,7 @@ class Invocation(google.protobuf.message.Message):
     DISTRIBUTION_FIELD_NUMBER: builtins.int
     COMMON_CONTEXT_FIELD_NUMBER: builtins.int
     NODE_COUNT_FIELD_NUMBER: builtins.int
+    TERMINAL_PROGRAM_FIELD_NUMBER: builtins.int
     event_id: builtins.str
     """event_id is the unique identifier for this event. It is a generated UUID.
     Required.
@@ -381,6 +382,10 @@ class Invocation(google.protobuf.message.Message):
     and skipped nodes, the same as dbt Core's RunModel `total`. Set only on
     the end event. 0 when the command does not run nodes.
     """
+    terminal_program: builtins.str
+    """The TERM_PROGRAM environment variable of the terminal that ran this
+    command, e.g. vscode, iTerm.app, Apple_Terminal. Empty if unset.
+    """
     @property
     def enrichment(self) -> dbtlabs.proto.public.v1.events.vortex_pb2.VortexMessageEnrichment:
         """This field is a toggle to enable enrichment of the message by the Vortex service."""
@@ -403,9 +408,10 @@ class Invocation(google.protobuf.message.Message):
         distribution: builtins.str = ...,
         common_context: dbtlabs.proto.public.v1.common.vortex_telemetry_contexts_pb2.VortexTelemetryCommonContext | None = ...,
         node_count: builtins.int = ...,
+        terminal_program: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["common_context", b"common_context", "enrichment", b"enrichment"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["command", b"command", "common_context", b"common_context", "distribution", b"distribution", "enrichment", b"enrichment", "event_id", b"event_id", "git_commit_sha", b"git_commit_sha", "invocation_id", b"invocation_id", "node_count", b"node_count", "progress", b"progress", "project_id", b"project_id", "result_type", b"result_type", "user_id", b"user_id", "version", b"version"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["command", b"command", "common_context", b"common_context", "distribution", b"distribution", "enrichment", b"enrichment", "event_id", b"event_id", "git_commit_sha", b"git_commit_sha", "invocation_id", b"invocation_id", "node_count", b"node_count", "progress", b"progress", "project_id", b"project_id", "result_type", b"result_type", "terminal_program", b"terminal_program", "user_id", b"user_id", "version", b"version"]) -> None: ...
 
 Global___Invocation: typing_extensions.TypeAlias = Invocation
 
