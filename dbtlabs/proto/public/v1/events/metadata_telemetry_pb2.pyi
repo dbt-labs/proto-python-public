@@ -138,3 +138,42 @@ class Handoff(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["asset_type", b"asset_type", "common_context", b"common_context", "context", b"context", "enrichment", b"enrichment", "handoff_action", b"handoff_action", "handoff_from", b"handoff_from", "handoff_to", b"handoff_to", "is_final_handoff_action", b"is_final_handoff_action"]) -> None: ...
 
 Global___Handoff: typing_extensions.TypeAlias = Handoff
+
+@typing.final
+class CatalogAnnotationIntent(google.protobuf.message.Message):
+    """Emitted when an author submits a Catalog annotation, before the mutation result."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    ENRICHMENT_FIELD_NUMBER: builtins.int
+    CONTEXT_FIELD_NUMBER: builtins.int
+    COMMON_CONTEXT_FIELD_NUMBER: builtins.int
+    OPERATION_ID_FIELD_NUMBER: builtins.int
+    ACTION_FIELD_NUMBER: builtins.int
+    ASSET_KIND_FIELD_NUMBER: builtins.int
+    operation_id: builtins.str
+    """Same logical operation ID across repeated submissions of an unchanged draft."""
+    action: builtins.str
+    """create, edit or delete"""
+    asset_kind: builtins.str
+    """Catalog resource type, such as model. Excludes asset identifiers and note text."""
+    @property
+    def enrichment(self) -> dbtlabs.proto.public.v1.events.vortex_pb2.VortexMessageEnrichment: ...
+    @property
+    def context(self) -> dbtlabs.proto.public.v1.common.vortex_telemetry_contexts_pb2.VortexTelemetryDbtCloudContext: ...
+    @property
+    def common_context(self) -> dbtlabs.proto.public.v1.common.vortex_telemetry_contexts_pb2.VortexTelemetryCommonContext: ...
+    def __init__(
+        self,
+        *,
+        enrichment: dbtlabs.proto.public.v1.events.vortex_pb2.VortexMessageEnrichment | None = ...,
+        context: dbtlabs.proto.public.v1.common.vortex_telemetry_contexts_pb2.VortexTelemetryDbtCloudContext | None = ...,
+        common_context: dbtlabs.proto.public.v1.common.vortex_telemetry_contexts_pb2.VortexTelemetryCommonContext | None = ...,
+        operation_id: builtins.str = ...,
+        action: builtins.str = ...,
+        asset_kind: builtins.str = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["common_context", b"common_context", "context", b"context", "enrichment", b"enrichment"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["action", b"action", "asset_kind", b"asset_kind", "common_context", b"common_context", "context", b"context", "enrichment", b"enrichment", "operation_id", b"operation_id"]) -> None: ...
+
+Global___CatalogAnnotationIntent: typing_extensions.TypeAlias = CatalogAnnotationIntent
