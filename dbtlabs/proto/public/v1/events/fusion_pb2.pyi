@@ -672,6 +672,8 @@ class RunModel(google.protobuf.message.Message):
     HAS_CROSS_PROJECT_REF_FIELD_NUMBER: builtins.int
     HAS_DEFERRED_REF_FIELD_NUMBER: builtins.int
     STATIC_ANALYSIS_FIELD_NUMBER: builtins.int
+    RENDER_TIME_FIELD_NUMBER: builtins.int
+    ANALYZE_TIME_FIELD_NUMBER: builtins.int
     event_id: builtins.str
     """event_id is the unique identifier for this event. It is a generated UUID."""
     invocation_id: builtins.str
@@ -786,6 +788,20 @@ class RunModel(google.protobuf.message.Message):
     StaticAnalysisInvocation.max_static_analysis_level. empty string when the
     node had no static analysis level.
     """
+    render_time: builtins.float
+    """the time it took to render the node's SQL in seconds, measured the same
+    way as execution_time. 0 when the render step was skipped before it
+    started. Unset when the node has no render step.
+    """
+    analyze_time: builtins.float
+    """the time the static analysis of the node took in seconds, measured the
+    same way as execution_time. 0 when the analysis step was skipped before
+    it started. Unset when the node has no analysis step (ex. a seed).
+
+    execution_time covers the run step only. dbt Core's execution_time covers
+    compile and execute, so the value to compare with it is
+    render_time + analyze_time + execution_time.
+    """
     @property
     def enrichment(self) -> dbtlabs.proto.public.v1.events.vortex_pb2.VortexMessageEnrichment:
         """This field is a toggle to enable enrichment of the message by the Vortex service."""
@@ -831,13 +847,19 @@ class RunModel(google.protobuf.message.Message):
         has_cross_project_ref: builtins.bool = ...,
         has_deferred_ref: builtins.bool = ...,
         static_analysis: builtins.str = ...,
+        render_time: builtins.float | None = ...,
+        analyze_time: builtins.float | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["_bytes_billed", b"_bytes_billed", "_bytes_processed", b"_bytes_processed", "_rows_affected", b"_rows_affected", "_slot_ms", b"_slot_ms", "bytes_billed", b"bytes_billed", "bytes_processed", b"bytes_processed", "common_context", b"common_context", "enrichment", b"enrichment", "rows_affected", b"rows_affected", "slot_ms", b"slot_ms"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["_bytes_billed", b"_bytes_billed", "_bytes_processed", b"_bytes_processed", "_rows_affected", b"_rows_affected", "_slot_ms", b"_slot_ms", "access", b"access", "adapter_type", b"adapter_type", "bytes_billed", b"bytes_billed", "bytes_processed", b"bytes_processed", "catalog_name", b"catalog_name", "catalog_type", b"catalog_type", "common_context", b"common_context", "compute_mode", b"compute_mode", "contract_enforced", b"contract_enforced", "enrichment", b"enrichment", "event_id", b"event_id", "execution_time", b"execution_time", "has_constraints", b"has_constraints", "has_cross_project_ref", b"has_cross_project_ref", "has_deferred_ref", b"has_deferred_ref", "has_group", b"has_group", "hashed_contents", b"hashed_contents", "index", b"index", "invocation_id", b"invocation_id", "language", b"language", "model_id", b"model_id", "model_incremental_strategy", b"model_incremental_strategy", "model_materialization", b"model_materialization", "resource_type", b"resource_type", "rows_affected", b"rows_affected", "run_model_id", b"run_model_id", "run_skipped", b"run_skipped", "run_skipped_reason", b"run_skipped_reason", "run_status", b"run_status", "slot_ms", b"slot_ms", "snapshot_strategy", b"snapshot_strategy", "static_analysis", b"static_analysis", "store_failures", b"store_failures", "table_format", b"table_format", "total", b"total", "versioned", b"versioned"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["_analyze_time", b"_analyze_time", "_bytes_billed", b"_bytes_billed", "_bytes_processed", b"_bytes_processed", "_render_time", b"_render_time", "_rows_affected", b"_rows_affected", "_slot_ms", b"_slot_ms", "analyze_time", b"analyze_time", "bytes_billed", b"bytes_billed", "bytes_processed", b"bytes_processed", "common_context", b"common_context", "enrichment", b"enrichment", "render_time", b"render_time", "rows_affected", b"rows_affected", "slot_ms", b"slot_ms"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_analyze_time", b"_analyze_time", "_bytes_billed", b"_bytes_billed", "_bytes_processed", b"_bytes_processed", "_render_time", b"_render_time", "_rows_affected", b"_rows_affected", "_slot_ms", b"_slot_ms", "access", b"access", "adapter_type", b"adapter_type", "analyze_time", b"analyze_time", "bytes_billed", b"bytes_billed", "bytes_processed", b"bytes_processed", "catalog_name", b"catalog_name", "catalog_type", b"catalog_type", "common_context", b"common_context", "compute_mode", b"compute_mode", "contract_enforced", b"contract_enforced", "enrichment", b"enrichment", "event_id", b"event_id", "execution_time", b"execution_time", "has_constraints", b"has_constraints", "has_cross_project_ref", b"has_cross_project_ref", "has_deferred_ref", b"has_deferred_ref", "has_group", b"has_group", "hashed_contents", b"hashed_contents", "index", b"index", "invocation_id", b"invocation_id", "language", b"language", "model_id", b"model_id", "model_incremental_strategy", b"model_incremental_strategy", "model_materialization", b"model_materialization", "render_time", b"render_time", "resource_type", b"resource_type", "rows_affected", b"rows_affected", "run_model_id", b"run_model_id", "run_skipped", b"run_skipped", "run_skipped_reason", b"run_skipped_reason", "run_status", b"run_status", "slot_ms", b"slot_ms", "snapshot_strategy", b"snapshot_strategy", "static_analysis", b"static_analysis", "store_failures", b"store_failures", "table_format", b"table_format", "total", b"total", "versioned", b"versioned"]) -> None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_analyze_time", b"_analyze_time"]) -> typing.Literal["analyze_time"] | None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_bytes_billed", b"_bytes_billed"]) -> typing.Literal["bytes_billed"] | None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_bytes_processed", b"_bytes_processed"]) -> typing.Literal["bytes_processed"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_render_time", b"_render_time"]) -> typing.Literal["render_time"] | None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["_rows_affected", b"_rows_affected"]) -> typing.Literal["rows_affected"] | None: ...
     @typing.overload
