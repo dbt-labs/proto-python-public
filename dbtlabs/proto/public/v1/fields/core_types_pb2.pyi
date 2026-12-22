@@ -9816,3 +9816,41 @@ class SelectExcludeIgnoredWithSelectorWarningMsg(google.protobuf.message.Message
     def ClearField(self, field_name: typing.Literal["data", b"data", "info", b"info"]) -> None: ...
 
 Global___SelectExcludeIgnoredWithSelectorWarningMsg: typing_extensions.TypeAlias = SelectExcludeIgnoredWithSelectorWarningMsg
+
+@typing.final
+class V2InstallWarning(google.protobuf.message.Message):
+    """Z065"""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    MSG_FIELD_NUMBER: builtins.int
+    msg: builtins.str
+    def __init__(
+        self,
+        *,
+        msg: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["msg", b"msg"]) -> None: ...
+
+Global___V2InstallWarning: typing_extensions.TypeAlias = V2InstallWarning
+
+@typing.final
+class V2InstallWarningMsg(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    INFO_FIELD_NUMBER: builtins.int
+    DATA_FIELD_NUMBER: builtins.int
+    @property
+    def info(self) -> Global___CoreEventInfo: ...
+    @property
+    def data(self) -> Global___V2InstallWarning: ...
+    def __init__(
+        self,
+        *,
+        info: Global___CoreEventInfo | None = ...,
+        data: Global___V2InstallWarning | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["data", b"data", "info", b"info"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["data", b"data", "info", b"info"]) -> None: ...
+
+Global___V2InstallWarningMsg: typing_extensions.TypeAlias = V2InstallWarningMsg
